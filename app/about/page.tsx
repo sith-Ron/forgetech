@@ -1,5 +1,7 @@
  'use client';
 
+import { Carousel, CarouselContent } from '@/components/ui/carousel';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
 export default function AboutPage() {
@@ -20,6 +22,22 @@ export default function AboutPage() {
               Is the leading ICT solutions provider in East Africa, delivering reliable technology infrastructure and support since our founding.
             </p>
           </div>
+        </div>
+  </section>
+  {/* About Carousel Images */}
+  <section className={`py-10 bg-white transform transition-all duration-700 delay-50 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
+        <div className="container mx-auto px-4">
+          <Carousel opts={{ loop: true }} className="rounded-2xl overflow-hidden">
+           <CarouselContent>
+              <Image
+                src="/about1.jpg"
+                alt="Image 1"
+                width={500}
+                height={500}
+                className="rounded-2xl"
+              />            
+          </CarouselContent>
+          </Carousel> 
         </div>
       </section>
 
